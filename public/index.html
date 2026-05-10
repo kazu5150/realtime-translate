@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a1a1a">
+  <title>リアルタイム翻訳</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>リアルタイム翻訳</h1>
+    <div id="status" class="status disconnected">未接続</div>
+  </header>
+
+  <main>
+    <!-- 使い方ガイド（接続前に表示） -->
+    <div id="guide">
+      <div class="guide-content">
+        <p class="guide-title">使い方</p>
+        <ol>
+          <li>テレビやPCでYouTube動画を再生</li>
+          <li>下の「翻訳開始」ボタンをタップ</li>
+          <li>マイクが音声をキャプチャして翻訳します</li>
+        </ol>
+        <p class="guide-tip">スピーカーの近くにデバイスを置くと精度が上がります</p>
+      </div>
+    </div>
+
+    <!-- 字幕表示エリア -->
+    <div id="transcript-area">
+      <div id="transcripts"></div>
+      <button id="scroll-btn" class="scroll-btn hidden">最新へ</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="controls">
+      <div class="output-mode">
+        <select id="output-mode">
+          <option value="subtitle">字幕のみ</option>
+          <option value="speaker">スピーカー再生</option>
+          <option value="earphone">イヤホン再生</option>
+        </select>
+      </div>
+      <button id="start-btn" class="start-btn">翻訳開始</button>
+    </div>
+  </footer>
+
+  <script src="/js/transcript.js?v=3"></script>
+  <script src="/js/webrtc.js?v=3"></script>
+  <script src="/js/app.js?v=3"></script>
+</body>
+</html>

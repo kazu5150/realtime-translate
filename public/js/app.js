@@ -80,8 +80,10 @@
     errorTimeout = setTimeout(() => toast.remove(), 5000);
   }
 
-  // Register service worker
+  // Unregister any existing service worker
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    navigator.serviceWorker.getRegistrations().then((regs) => {
+      regs.forEach((r) => r.unregister());
+    });
   }
 })();
